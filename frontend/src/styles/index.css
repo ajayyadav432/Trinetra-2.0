@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-background-950: #050507;
+    --color-background-900: #0B0B10;
+    --color-surface-900: #0F1017;
+    --color-surface-800: #18181F;
+    --color-primary: #7C3AED;
+    --color-primary-light: #A855F7;
+    --color-primary-dark: #6D28D9;
+    --color-lavender-100: #EDE9FE;
+    --color-lavender-200: #DDD6FE;
+    --color-lavender-300: #C4B5FD;
+    --color-lavender-400: #A78BFA;
+    --color-metallic-100: #F3F4F6;
+    --color-metallic-200: #E5E7EB;
+    --color-metallic-300: #D1D5DB;
+    --color-metallic-400: #9CA3AF;
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+    --color-text-primary: #F9FAFB;
+    --color-text-secondary: #9CA3AF;
+  }
+
+  * {
+    @apply border-surface-800;
+  }
+
+  body {
+    @apply bg-background-950 text-text-primary font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background-950;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-800 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-metallic-400/30;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background-950 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-light focus:ring-primary;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface-800 text-text-primary hover:bg-surface-800/80 border border-metallic-400/20 focus:ring-metallic-400;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-600 focus:ring-danger;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-text-secondary hover:text-text-primary hover:bg-surface-800/50 focus:ring-metallic-400;
+  }
+
+  .card {
+    @apply bg-surface-900 border border-metallic-400/10 rounded-xl overflow-hidden;
+  }
+
+  .card-glass {
+    @apply card backdrop-blur-xs bg-surface-900/80;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 bg-background-900 border border-metallic-400/20 rounded-lg text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-text-secondary mb-1;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-low {
+    @apply badge bg-warning/20 text-warning;
+  }
+
+  .badge-medium {
+    @apply badge bg-primary/20 text-primary;
+  }
+
+  .badge-high {
+    @apply badge bg-success/20 text-success;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger/20 text-danger;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-800/50 transition-colors;
+  }
+
+  .nav-link-active {
+    @apply nav-link text-primary bg-primary/10 border-l-2 border-primary;
+  }
+
+  .kpi-card {
+    @apply card p-6;
+  }
+
+  .kpi-value {
+    @apply text-3xl font-bold text-text-primary font-mono;
+  }
+
+  .kpi-label {
+    @apply text-sm text-text-secondary mt-1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.3); }
+    50% { box-shadow: 0 0 30px rgba(124, 58, 237, 0.5); }
+  }
+}
